@@ -1,5 +1,46 @@
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import { Insight } from '../lib';
+import { agentIcon, abilityIcon } from '../abilities';
+
+export function AgentIcon({ agent, size = 20 }: { agent?: string; size?: number }) {
+  if (!agent) return null;
+  return <img className="aicon" src={agentIcon(agent)} width={size} height={size} alt="" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />;
+}
+
+export function AbilityIcon({ ability, size = 18 }: { ability?: string; size?: number }) {
+  const src = ability ? abilityIcon(ability) : null;
+  if (!src) return null;
+  return <img className="aicon" src={src} width={size} height={size} alt="" loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />;
+}
+
+export function Collapsible({ title, summary, defaultOpen = true, children }: { title: string; summary?: string; defaultOpen?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className={`fsec${open ? ' open' : ''}`}>
+      <button type="button" className="fsec-head" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className="fsec-title">{title}</span>
+        {!open && summary ? <span className="fsec-sum">{summary}</span> : null}
+        <svg className="fsec-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" /></svg>
+      </button>
+      {open && <div className="fsec-body">{children}</div>}
+    </div>
+  );
+}
+
+export function ActiveChips({ items, onClear }: { items: { label: string; onRemove: () => void }[]; onClear?: () => void }) {
+  if (!items.length) return null;
+  return (
+    <div className="activechips" aria-label="Active filters">
+      <span className="activechips-label">Active scope</span>
+      {items.map((c, i) => (
+        <button key={i} type="button" className="achip" onClick={c.onRemove} title={`Remove ${c.label}`}>
+          {c.label}<span className="achip-x" aria-hidden="true">×</span>
+        </button>
+      ))}
+      {onClear && <button type="button" className="linkbtn inline" onClick={onClear}>Clear all</button>}
+    </div>
+  );
+}
 
 export interface Opt { value: string; label: string }
 
@@ -114,12 +155,20 @@ export function EvChip({ children }: { children: ReactNode }) {
 }
 
 export function Briefing({ ins, tag, context }: { ins: Insight; tag: string; context: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    const text = `${tag} — ${context}\n${ins.title}\n${ins.body}\nEvidence: ${ins.evidence.join(' · ')} · ${ins.confidence} confidence${ins.tip ? `\nCoach's counter: ${ins.tip}` : ''}\n— SkyScout`;
+    try {
+      navigator.clipboard?.writeText(text).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }).catch(() => {});
+    } catch { /* clipboard unavailable */ }
+  };
   return (
     <section className={`briefing tone-${ins.tone}`} aria-label="Tactical briefing">
       <div className="briefing-main">
         <div className="briefing-kicker">
           <span className="briefing-tag">{tag}</span>
           <span className="briefing-context">{context}</span>
+          <button type="button" className="copybtn" onClick={copy} title="Copy this briefing as text for a coach's notes">{copied ? 'Copied ✓' : 'Copy briefing'}</button>
         </div>
         <h3 className="briefing-title">{ins.title}</h3>
         <p className="briefing-body">{ins.body}</p>

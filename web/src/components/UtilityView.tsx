@@ -8,7 +8,7 @@ import {
   abilityName, agentName, roleOf, Role, ROLE_LABEL, ROLE_HINT, ABILITY_COLORS, agentColor,
 } from '../abilities';
 import MapCanvas from './MapCanvas';
-import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing } from './ui';
+import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing, Collapsible, ActiveChips, AgentIcon, AbilityIcon } from './ui';
 import { pctLabel, fmt } from '../lib';
 
 interface Props { data: Dataset; l: Lookups; defaultTeamId: string }
@@ -30,6 +30,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
   const [time, setTime] = useState<TimeWindow>('all');
   const [view, setView] = useState<'heat' | 'scatter' | 'both'>('heat');
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
+  const [hoverHotspot, setHoverHotspot] = useState<number | null>(null);
 
   const teams = useMemo(() => teamOptions(data), [data]);
   const mapOpts = useMemo(() => mapsForTeam(data, teamId, side), [data, teamId, side]);
@@ -65,11 +66,23 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
     return counts;
   }, [data, teamId, map, side, effAgent, effPlayer]);
 
+  const shownHotspot = activeHotspot ?? hoverHotspot;
   const topAbilities = res.byAbility.slice(0, 8);
   const abilityColor = (ab: string) => ABILITY_COLORS[Math.max(0, topAbilities.findIndex((x) => x.ability === ab)) % ABILITY_COLORS.length];
   const dots = res.casts.map((c) => ({ x: c.x, y: c.y, color: abilityColor(c.b) }));
 
   const reset = () => { setSide('d'); setRole('placeable'); setAgent(''); setAbility(''); setPlayer(''); setTime('all'); };
+
+  const chips: { label: string; onRemove: () => void }[] = [];
+  chips.push({ label: side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides', onRemove: () => setSide('both') });
+  chips.push({ label: role === 'all' ? 'All utility' : ROLE_LABEL[role], onRemove: () => { setRole('all'); setAgent(''); setAbility(''); setPlayer(''); } });
+  if (effAgent) chips.push({ label: agentName(effAgent), onRemove: () => { setAgent(''); setAbility(''); setPlayer(''); } });
+  if (effAbility) chips.push({ label: abilityName(effAbility), onRemove: () => { setAbility(''); setPlayer(''); } });
+  if (effPlayer) chips.push({ label: l.playerName(effPlayer), onRemove: () => setPlayer('') });
+  if (time !== 'all') chips.push({ label: TIME_LABEL[time], onRemove: () => setTime('all') });
+
+  const sideLabelTxt = side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides';
+  const roleLabelTxt = role === 'all' ? 'All utility' : ROLE_LABEL[role];
 
   return (
     <div className="workspace">
@@ -79,61 +92,67 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
           <button type="button" className="linkbtn" onClick={reset}>Reset</button>
         </div>
 
-        <SelectField
-          label="Team to scout"
-          value={teamId}
-          onChange={(v) => { setTeamId(v); setMapId(''); setAgent(''); setAbility(''); setPlayer(''); }}
-          options={teams.map((t) => ({ value: t.id, label: t.name }))}
-          hint={isSelf ? 'Self-scout — Cloud9’s own tendencies' : 'Opponent scouting view'}
-        />
+        <Collapsible title="Target" summary={`${teamName} · ${mapMeta?.name || ''}`}>
+          <SelectField
+            label="Team to scout"
+            value={teamId}
+            onChange={(v) => { setTeamId(v); setMapId(''); setAgent(''); setAbility(''); setPlayer(''); }}
+            options={teams.map((t) => ({ value: t.id, label: t.name }))}
+            hint={isSelf ? 'Self-scout — Cloud9’s own tendencies' : 'Opponent scouting view'}
+          />
 
-        <Field label="Map" hint="Maps ordered by sample size">
-          <div className="mapchips">
-            {mapOpts.slice(0, 10).map((m) => (
-              <button key={m.id} type="button" className={`mapchip${m.id === map ? ' active' : ''}`} aria-pressed={m.id === map} onClick={() => setMapId(m.id)}>
-                <span>{m.name}</span>
-                <span className="mapchip-n">{fmt(m.casts)}</span>
-              </button>
-            ))}
-          </div>
-        </Field>
+          <Field label="Map" hint="Maps ordered by sample size">
+            <div className="mapchips">
+              {mapOpts.slice(0, 10).map((m) => (
+                <button key={m.id} type="button" className={`mapchip${m.id === map ? ' active' : ''}`} aria-pressed={m.id === map} onClick={() => setMapId(m.id)}>
+                  <span>{m.name}</span>
+                  <span className="mapchip-n">{fmt(m.casts)}</span>
+                </button>
+              ))}
+            </div>
+          </Field>
+        </Collapsible>
 
-        <Field label="Side">
-          <Segmented ariaLabel="Side" value={side} onChange={(v) => { setSide(v); }} options={[
-            { value: 'd', label: 'Defence' }, { value: 'a', label: 'Attack' }, { value: 'both', label: 'Both' },
+        <Collapsible title="Scope" summary={`${sideLabelTxt} · ${TIME_LABEL[time]}`}>
+          <Field label="Side">
+            <Segmented ariaLabel="Side" value={side} onChange={(v) => { setSide(v); }} options={[
+              { value: 'd', label: 'Defence' }, { value: 'a', label: 'Attack' }, { value: 'both', label: 'Both' },
+            ]} />
+          </Field>
+
+          <Field label="Round time" hint="Seconds after freeze time ends (Setup = placed before the round starts)">
+            <Chips ariaLabel="Round time" value={time} onChange={setTime} options={TIME_WINDOWS.map((w) => ({ value: w.id, label: w.label }))} />
+          </Field>
+        </Collapsible>
+
+        <Collapsible title="Utility & player" summary={roleLabelTxt}>
+          <Field label="Utility type" hint={role === 'all' ? 'All abilities in the supplementary feed' : ROLE_HINT[role]}>
+            <div className="rolelist">
+              {ROLES.map((r) => (
+                <button key={r} type="button" className={`rolechip${role === r ? ' active' : ''}`} aria-pressed={role === r} onClick={() => { setRole(r); setAgent(''); setAbility(''); setPlayer(''); }}>
+                  <span className={`roledot role-${r}`} />
+                  <span className="rolechip-label">{r === 'all' ? 'All utility' : ROLE_LABEL[r]}</span>
+                  <span className="rolechip-n">{fmt(roleCounts[r] || 0)}</span>
+                </button>
+              ))}
+            </div>
+          </Field>
+
+          <SelectField label="Agent" value={effAgent} onChange={(v) => { setAgent(v); setAbility(''); setPlayer(''); }} options={[
+            { value: '', label: `All agents` },
+            ...agentOpts.map((a) => ({ value: a.id, label: `${a.name} (${a.n})` })),
           ]} />
-        </Field>
 
-        <Field label="Utility type" hint={role === 'all' ? 'All abilities in the supplementary feed' : ROLE_HINT[role]}>
-          <div className="rolelist">
-            {ROLES.map((r) => (
-              <button key={r} type="button" className={`rolechip${role === r ? ' active' : ''}`} aria-pressed={role === r} onClick={() => { setRole(r); setAgent(''); setAbility(''); setPlayer(''); }}>
-                <span className={`roledot role-${r}`} />
-                <span className="rolechip-label">{r === 'all' ? 'All utility' : ROLE_LABEL[r]}</span>
-                <span className="rolechip-n">{fmt(roleCounts[r] || 0)}</span>
-              </button>
-            ))}
-          </div>
-        </Field>
+          <SelectField label="Ability" value={effAbility} onChange={(v) => { setAbility(v); setPlayer(''); }} options={[
+            { value: '', label: 'All abilities' },
+            ...abilityOpts.map((a) => ({ value: a.id, label: `${a.name} (${a.n})` })),
+          ]} />
 
-        <SelectField label="Agent" value={effAgent} onChange={(v) => { setAgent(v); setAbility(''); setPlayer(''); }} options={[
-          { value: '', label: `All agents` },
-          ...agentOpts.map((a) => ({ value: a.id, label: `${a.name} (${a.n})` })),
-        ]} />
-
-        <SelectField label="Ability" value={effAbility} onChange={(v) => { setAbility(v); setPlayer(''); }} options={[
-          { value: '', label: 'All abilities' },
-          ...abilityOpts.map((a) => ({ value: a.id, label: `${a.name} (${a.n})` })),
-        ]} />
-
-        <SelectField label="Player" value={effPlayer} onChange={setPlayer} options={[
-          { value: '', label: 'All players' },
-          ...playerOpts.map((p) => ({ value: p.id, label: `${p.name} (${p.n})` })),
-        ]} />
-
-        <Field label="Round time" hint="Seconds after freeze time ends (Setup = placed before the round starts)">
-          <Chips ariaLabel="Round time" value={time} onChange={setTime} options={TIME_WINDOWS.map((w) => ({ value: w.id, label: w.label }))} />
-        </Field>
+          <SelectField label="Player" value={effPlayer} onChange={setPlayer} options={[
+            { value: '', label: 'All players' },
+            ...playerOpts.map((p) => ({ value: p.id, label: `${p.name} (${p.n})` })),
+          ]} />
+        </Collapsible>
 
         <div className="sidebar-note">
           <strong>{isSelf ? 'Self-scout' : 'Scout target'}:</strong> {teamName} · {mapMeta?.name} · {side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides'}.
@@ -158,6 +177,11 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
             <EvChip>{res.matchesWithCasts} matches</EvChip>
           </div>
         </div>
+
+        <ActiveChips
+          items={chips}
+          onClear={() => { setSide('both'); setRole('all'); setTime('all'); setAgent(''); setAbility(''); setPlayer(''); }}
+        />
 
         {res.insights[0] && (
           <Briefing
@@ -194,6 +218,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
                   hotspots={res.hotspots}
                   activeHotspot={activeHotspot}
                   onHotspotClick={setActiveHotspot}
+                  onHotspotHover={setHoverHotspot}
                 />
                 <div className="map-foot">
                   <div className={`heatlegend${view === 'scatter' ? ' dim' : ''}`}>
@@ -209,9 +234,9 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
                 </div>
                 {res.hotspots.length > 0 && (
                   <div className="map-readout">
-                    {activeHotspot ? (
+                    {shownHotspot ? (
                       (() => {
-                        const h = res.hotspots.find((x) => x.id === activeHotspot);
+                        const h = res.hotspots.find((x) => x.id === shownHotspot);
                         if (!h) return null;
                         return (
                           <div className="readout-body">
@@ -262,7 +287,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
                       <span className="hshare"><i style={{ width: `${Math.max(6, h.share * 100)}%` }} />{pctLabel(h.count, res.casts.length)}</span>
                       <span>{h.count}</span>
                       <span>{h.rounds}</span>
-                      <span className="hutil">{h.abilities[0] ? abilityName(h.abilities[0].ability) : '—'}</span>
+                      <span className="hutil">{h.abilities[0] ? <><AbilityIcon ability={h.abilities[0].ability} size={16} /> {abilityName(h.abilities[0].ability)}</> : '—'}</span>
                     </button>
                   ))}
                 </div>
@@ -276,7 +301,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
             {topAbilities.length === 0 ? <Empty>—</Empty> : (
               <div className="barlist">
                 {topAbilities.slice(0, 6).map((a) => (
-                  <BarRow key={a.ability} label={abilityName(a.ability)} value={a.n} right={`${a.n} · ${pctLabel(a.n, res.casts.length)}`} share={a.share} color={abilityColor(a.ability)} />
+                  <BarRow key={a.ability} label={<span className="barwithicon"><AbilityIcon ability={a.ability} />{abilityName(a.ability)}</span>} value={a.n} right={`${a.n} · ${pctLabel(a.n, res.casts.length)}`} share={a.share} color={abilityColor(a.ability)} />
                 ))}
               </div>
             )}
@@ -285,7 +310,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
             {res.byAgent.length === 0 ? <Empty>—</Empty> : (
               <div className="barlist">
                 {res.byAgent.slice(0, 6).map((a, i) => (
-                  <BarRow key={a.agent} label={agentName(a.agent)} value={a.n} right={`${a.n} · ${pctLabel(a.n, res.casts.length)}`} share={a.share} color={agentColor(i)} />
+                  <BarRow key={a.agent} label={<span className="barwithicon"><AgentIcon agent={a.agent} />{agentName(a.agent)}</span>} value={a.n} right={`${a.n} · ${pctLabel(a.n, res.casts.length)}`} share={a.share} color={agentColor(i)} />
                 ))}
               </div>
             )}

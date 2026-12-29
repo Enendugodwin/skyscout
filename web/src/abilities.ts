@@ -111,3 +111,29 @@ const AGENT_COLORS = ['#4cc9ff', '#ff4655', '#3ee6b0', '#ffb84d', '#a99bff', '#f
 export function agentColor(index: number): string {
   return AGENT_COLORS[Math.abs(index) % AGENT_COLORS.length];
 }
+
+const slugify = (s: string) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const AGENT_ICON_ALIAS: Record<string, string> = { 'kay/o': 'kay-o' };
+
+export function agentIcon(agent: string): string {
+  const a = (agent || '').toLowerCase();
+  return `icons/agents/${AGENT_ICON_ALIAS[a] || slugify(a)}.png`;
+}
+
+const ABILITY_ICON_ALIAS: Record<string, string> = {
+  stars: 'nebula',
+  'nebula-dissipate': 'nebula',
+  "hunter's-fury": 'hunter-s-fury',
+  "viper's-pit": 'viper-s-pit',
+  'light-speed': 'lightspeed',
+  cascade: 'high-tide',
+};
+
+const NO_ABILITY_ICON = new Set(['armageddon', 'special-delivery']);
+
+export function abilityIcon(ability: string): string | null {
+  const a = (ability || '').toLowerCase();
+  if (NO_ABILITY_ICON.has(a)) return null;
+  return `icons/abilities/${ABILITY_ICON_ALIAS[a] || slugify(a)}.png`;
+}

@@ -6,7 +6,7 @@ import {
 } from '../lib';
 import { agentName, agentColor } from '../abilities';
 import MapCanvas from './MapCanvas';
-import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing } from './ui';
+import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing, Collapsible, ActiveChips, AgentIcon } from './ui';
 
 interface Props { data: Dataset; l: Lookups; defaultTeamId: string }
 
@@ -73,6 +73,12 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
   const reset = () => { setSide('d'); setWeapon('operator'); setPlayer(''); setTime('all'); };
 
   const possessionPct = res.roundsTotal ? res.roundsWithHold / res.roundsTotal : 0;
+  const sideTxt = side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides';
+  const chips: { label: string; onRemove: () => void }[] = [];
+  chips.push({ label: sideTxt, onRemove: () => { setSide('both'); setPlayer(''); } });
+  chips.push({ label: weaponLabel, onRemove: () => { setWeapon('all'); setPlayer(''); } });
+  if (effPlayer) chips.push({ label: l.playerName(effPlayer), onRemove: () => setPlayer('') });
+  if (time !== 'all') chips.push({ label: TIME_LABEL[time], onRemove: () => setTime('all') });
 
   return (
     <div className="workspace">
@@ -82,45 +88,51 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
           <button type="button" className="linkbtn" onClick={reset}>Reset</button>
         </div>
 
-        <SelectField
-          label="Team to scout"
-          value={teamId}
-          onChange={(v) => { setTeamId(v); setMapId(''); setPlayer(''); }}
-          options={teams.map((t) => ({ value: t.id, label: t.name }))}
-          hint={isSelf ? 'Self-scout — Cloud9’s own Operator habits' : 'Opponent scouting view'}
-        />
+        <Collapsible title="Target" summary={`${teamName} · ${mapMeta?.name || ''}`}>
+          <SelectField
+            label="Team to scout"
+            value={teamId}
+            onChange={(v) => { setTeamId(v); setMapId(''); setPlayer(''); }}
+            options={teams.map((t) => ({ value: t.id, label: t.name }))}
+            hint={isSelf ? 'Self-scout — Cloud9’s own Operator habits' : 'Opponent scouting view'}
+          />
 
-        <Field label="Map" hint="Maps ordered by sample size">
-          <div className="mapchips">
-            {mapOpts.slice(0, 10).map((m) => (
-              <button key={m.id} type="button" className={`mapchip${m.id === map ? ' active' : ''}`} aria-pressed={m.id === map} onClick={() => { setMapId(m.id); setPlayer(''); }}>
-                <span>{m.name}</span>
-                <span className="mapchip-n">{fmt(m.casts)}</span>
-              </button>
-            ))}
-          </div>
-        </Field>
+          <Field label="Map" hint="Maps ordered by sample size">
+            <div className="mapchips">
+              {mapOpts.slice(0, 10).map((m) => (
+                <button key={m.id} type="button" className={`mapchip${m.id === map ? ' active' : ''}`} aria-pressed={m.id === map} onClick={() => { setMapId(m.id); setPlayer(''); }}>
+                  <span>{m.name}</span>
+                  <span className="mapchip-n">{fmt(m.casts)}</span>
+                </button>
+              ))}
+            </div>
+          </Field>
+        </Collapsible>
 
-        <Field label="Side">
-          <Segmented ariaLabel="Side" value={side} onChange={(v) => { setSide(v); setPlayer(''); }} options={[
-            { value: 'd', label: 'Defence' }, { value: 'a', label: 'Attack' }, { value: 'both', label: 'Both' },
+        <Collapsible title="Scope" summary={`${sideTxt} · ${weaponLabel} · ${TIME_LABEL[time]}`}>
+          <Field label="Side">
+            <Segmented ariaLabel="Side" value={side} onChange={(v) => { setSide(v); setPlayer(''); }} options={[
+              { value: 'd', label: 'Defence' }, { value: 'a', label: 'Attack' }, { value: 'both', label: 'Both' },
+            ]} />
+          </Field>
+
+          <Field label="Weapon">
+            <Segmented ariaLabel="Weapon" value={weapon} onChange={(v) => { setWeapon(v); setPlayer(''); }} options={[
+              { value: 'operator', label: 'Operator' }, { value: 'odin', label: 'Odin' }, { value: 'all', label: 'Both' },
+            ]} />
+          </Field>
+
+          <Field label="Round time" hint="Seconds after freeze time ends">
+            <Chips ariaLabel="Round time" value={time} onChange={setTime} options={TIME_WINDOWS.filter((w) => w.id !== 'setup').map((w) => ({ value: w.id, label: w.label }))} />
+          </Field>
+        </Collapsible>
+
+        <Collapsible title="Holder" summary={effPlayer ? l.playerName(effPlayer) : 'All players'}>
+          <SelectField label="Holder" value={effPlayer} onChange={setPlayer} options={[
+            { value: '', label: 'All players' },
+            ...playerOpts.map((p) => ({ value: p.id, label: `${p.name}${p.n ? ` · ${p.n} kills` : ''}${p.h ? ` · ${p.h} hold rounds` : ''}` })),
           ]} />
-        </Field>
-
-        <Field label="Weapon">
-          <Segmented ariaLabel="Weapon" value={weapon} onChange={(v) => { setWeapon(v); setPlayer(''); }} options={[
-            { value: 'operator', label: 'Operator' }, { value: 'odin', label: 'Odin' }, { value: 'all', label: 'Both' },
-          ]} />
-        </Field>
-
-        <SelectField label="Holder" value={effPlayer} onChange={setPlayer} options={[
-          { value: '', label: 'All players' },
-          ...playerOpts.map((p) => ({ value: p.id, label: `${p.name}${p.n ? ` · ${p.n} kills` : ''}${p.h ? ` · ${p.h} hold rounds` : ''}` })),
-        ]} />
-
-        <Field label="Round time" hint="Seconds after freeze time ends">
-          <Chips ariaLabel="Round time" value={time} onChange={setTime} options={TIME_WINDOWS.filter((w) => w.id !== 'setup').map((w) => ({ value: w.id, label: w.label }))} />
-        </Field>
+        </Collapsible>
 
         <div className="sidebar-note">
           <strong>Depth</strong> is measured in metres from the team’s spawn point (centroid at the end of freeze time):
@@ -145,6 +157,11 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
             <EvChip>{res.matchesWithKill} matches</EvChip>
           </div>
         </div>
+
+        <ActiveChips
+          items={chips}
+          onClear={() => { setSide('both'); setWeapon('all'); setTime('all'); setPlayer(''); }}
+        />
 
         <div className="kpi-row">
           <div className="kpi">
@@ -236,7 +253,7 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
                     const topBucket = Object.entries(h.buckets).sort((a, b) => b[1] - a[1])[0]?.[0];
                     return (
                       <button key={h.id} type="button" role="row" className={`htable-row${effPlayer === h.id ? ' active' : ''}`} onClick={() => setPlayer(effPlayer === h.id ? '' : h.id)}>
-                        <span className="hplayer"><i style={{ background: agentColor(res.holders.indexOf(h)) }} />{h.name}</span>
+                        <span className="hplayer"><AgentIcon agent={h.agents[0]?.agent} size={22} />{h.name}</span>
                         <span>{h.agents[0] ? agentName(h.agents[0].agent) : '—'}</span>
                         <span>{h.kills}</span>
                         <span>{h.holdRounds}</span>

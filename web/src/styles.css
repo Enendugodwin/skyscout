@@ -693,6 +693,46 @@ p { margin: 0; }
   .htable-holders .htable-row > :last-child { display: none; }
   .footer-right { text-align: left; }
 }
+/* ------------------------------------------------------------------ collapsible filters + active chips */
+.fsec { border-top: 1px solid var(--line); padding-top: 10px; }
+.fsec-head {
+  width: 100%; display: flex; align-items: center; gap: 8px;
+  background: transparent; border: 0; padding: 0 0 2px; cursor: pointer; text-align: left;
+  font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text); line-height: 1.2;
+}
+.fsec-title { color: #b6bac0; transition: color 0.15s; }
+.fsec-head:hover .fsec-title, .fsec.open .fsec-title { color: var(--text); }
+.fsec-sum { margin-left: auto; font-family: var(--sans); font-weight: 500; font-size: 11.5px; letter-spacing: 0; text-transform: none; color: #8d939b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.fsec-caret { width: 11px; color: #8d939b; transition: transform 0.15s; flex: none; }
+.fsec.open .fsec-caret { transform: rotate(180deg); }
+.fsec-body { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+
+.activechips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.activechips-label { font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8d939b; margin-right: 2px; }
+.achip {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid rgba(255, 70, 85, 0.5); background: rgba(255, 70, 85, 0.13); color: #fff;
+  font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 8px; cursor: pointer; transition: background 0.15s;
+}
+.achip:hover { background: rgba(255, 70, 85, 0.28); }
+.achip-x { color: #ffc2c2; font-family: var(--mono); font-size: 12px; line-height: 1; }
+
+.copybtn {
+  margin-left: auto;
+  border: 1px solid rgba(236, 232, 225, 0.3); background: transparent; color: #d9dce0;
+  font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 9px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.copybtn:hover { border-color: var(--amber); color: #fff; background: rgba(255, 184, 77, 0.1); }
+
+.aicon { flex: none; border-radius: 2px; background: rgba(236, 232, 225, 0.06); box-shadow: 0 0 0 1px rgba(236, 232, 225, 0.16); object-fit: cover; vertical-align: middle; }
+.barwithicon { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.barwithicon .aicon { width: 22px; height: 22px; }
+.hutil { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.hplayer .aicon { width: 22px; height: 22px; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

@@ -17,6 +17,7 @@ interface Props {
   hotspots?: Hotspot[];
   activeHotspot?: number | null;
   onHotspotClick?: (id: number | null) => void;
+  onHotspotHover?: (id: number | null) => void;
   dim?: boolean;
 }
 
@@ -110,7 +111,7 @@ function heatCanvas(points: { x: number; y: number }[]): HTMLCanvasElement | nul
 
 export default function MapCanvas({
   imgUrl, mapName, heatPoints, dots, lines, markers, showHeat = true, showDots = false,
-  hotspots, activeHotspot, onHotspotClick, dim = false,
+  hotspots, activeHotspot, onHotspotClick, onHotspotHover, dim = false,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -248,6 +249,10 @@ export default function MapCanvas({
       }
       ctx.restore();
     }
+    // soft fade-in whenever the density layer is recomputed by a filter change
+    if (off && typeof cv.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cv.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+    }
   }, [img, imgErr, off, dots, lines, markers, showDots, dim]);
 
   return (
@@ -263,6 +268,10 @@ export default function MapCanvas({
             className={`hotpin${active ? ' active' : ''}`}
             style={{ left: `${(pos.x / SIZE) * 100}%`, top: `${(pos.y / SIZE) * 100}%` }}
             onClick={() => onHotspotClick?.(active ? null : h.id)}
+            onMouseEnter={() => onHotspotHover?.(h.id)}
+            onMouseLeave={() => onHotspotHover?.(null)}
+            onFocus={() => onHotspotHover?.(h.id)}
+            onBlur={() => onHotspotHover?.(null)}
             title={`#${h.id} ${h.callout} — ${Math.round(h.share * 100)}% (${h.count} casts)`}
           >
             <span className="hotpin-num">{h.id}</span>
