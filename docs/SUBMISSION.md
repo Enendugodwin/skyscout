@@ -84,8 +84,8 @@ An in-app tab that explains every computation, the confidence thresholds and the
   demo on GitHub Pages ships a 10-series excerpt so judges can click through with no setup.
 
 **JetBrains tooling**
-- Built and run in **JetBrains PyCharm Community 2025.3**; `.idea/` with run configurations for the
-  pipeline, the local server and the web dev server is committed (see `docs/JETBRAINS.md`).
+- Configured for **JetBrains PyCharm Community 2025.3** (installed for this build); `.idea/` with run
+  configurations for the pipeline, the local server and the web dev server is committed (see `docs/JETBRAINS.md`).
 - An AI coding assistant was used for generation and review; the bonus workflow story is in
   `docs/BONUS_AI_WORKFLOW.md`.
 
