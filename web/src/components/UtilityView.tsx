@@ -188,6 +188,11 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
             ins={res.insights[0]}
             tag={side === 'd' ? 'Defensive gameplan' : side === 'a' ? 'Attacking gameplan' : 'Scouting briefing'}
             context={`${teamName} · ${mapMeta?.name} · ${side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides'} · ${role === 'all' ? 'All utility' : ROLE_LABEL[role]} · ${TIME_LABEL[time]}`}
+            onDrill={res.hotspots.length ? () => {
+              setActiveHotspot(res.hotspots[0].id);
+              setView((v) => (v === 'scatter' ? 'both' : v));
+              window.setTimeout(() => document.querySelector('.map-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+            } : undefined}
           />
         )}
 

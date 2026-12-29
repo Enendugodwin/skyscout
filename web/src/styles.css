@@ -666,6 +666,38 @@ p { margin: 0; }
 .footer em { color: var(--red); font-style: normal; }
 .footer-right { text-align: right; max-width: 760px; text-transform: none; letter-spacing: 0.02em; font-family: var(--sans); }
 
+/* ------------------------------------------------------------------ laptop compaction (1366x768 / 1440x900) */
+@media (max-width: 1460px), (max-height: 860px) {
+  .topbar { padding: 9px 24px 8px; gap: 18px; }
+  .brand { min-width: 226px; }
+  .brand-name { font-size: 23px; }
+  .brand-sub { font-size: 10.5px; }
+  .logo { width: 34px; height: 34px; }
+  .tab { font-size: 14px; padding: 7px 16px; }
+  .scope-chip { font-size: 12px; padding: 5px 10px; }
+  .briefbar { padding: 7px 24px; gap: 6px 12px; }
+  .brief-display { font-size: 18px; }
+  .brief-tag { font-size: 11px; padding: 2px 8px; }
+  .main { padding: 14px 24px 28px; }
+  .workspace { grid-template-columns: 270px minmax(0, 1fr); gap: 16px; }
+  .filters { padding: 14px; gap: 12px; top: 66px; max-height: calc(100vh - 82px); }
+  .fsec-body { gap: 11px; margin-top: 8px; }
+  .fsec-head { font-size: 14px; }
+  .stage { gap: 12px; }
+  .stage-title { font-size: 34px; }
+  .stage-sub { margin-top: 4px; font-size: 13.5px; }
+  .briefing { padding: 12px 16px; gap: 14px; }
+  .briefing-title { font-size: 28px; margin-top: 5px; }
+  .briefing-body { font-size: 13.5px; margin-top: 4px; }
+  .briefing .ev-chips { margin-top: 7px; }
+  .briefing-counter { padding: 9px 12px; gap: 6px; }
+  .briefing-counter p { font-size: 12.5px; }
+  .card { padding: 12px 14px 14px; }
+  .card-head { margin-bottom: 8px; }
+  .kpi { padding: 11px 13px; }
+  .kpi-value { font-size: 32px; }
+}
+
 /* ------------------------------------------------------------------ responsive */
 @media (max-width: 1280px) {
   .main-grid { grid-template-columns: minmax(0, 1fr); }
@@ -719,13 +751,15 @@ p { margin: 0; }
 .achip:hover { background: rgba(255, 70, 85, 0.28); }
 .achip-x { color: #ffc2c2; font-family: var(--mono); font-size: 12px; line-height: 1; }
 
-.copybtn {
-  margin-left: auto;
+.briefing-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.copybtn, .drillbtn {
   border: 1px solid rgba(236, 232, 225, 0.3); background: transparent; color: #d9dce0;
   font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
   padding: 4px 9px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
 }
 .copybtn:hover { border-color: var(--amber); color: #fff; background: rgba(255, 184, 77, 0.1); }
+.drillbtn { border-color: rgba(62, 230, 176, 0.45); color: #bff7e8; }
+.drillbtn:hover { border-color: var(--teal); color: #fff; background: rgba(62, 230, 176, 0.12); }
 
 .aicon { flex: none; border-radius: 2px; background: rgba(236, 232, 225, 0.06); box-shadow: 0 0 0 1px rgba(236, 232, 225, 0.16); object-fit: cover; vertical-align: middle; }
 .barwithicon { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }

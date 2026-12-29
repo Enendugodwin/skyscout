@@ -125,7 +125,8 @@ export function Chips<T extends string>({
 }
 
 export function ConfidenceBadge({ level }: { level: Insight['confidence'] }) {
-  return <span className={`conf conf-${level.toLowerCase()}`} title="Based on casts/kills, rounds and matches in the current slice">{level === 'Low' ? 'Thin sample' : `${level} confidence`}</span>;
+  const tip = 'Sample-based confidence, not share-based. High: 20+ casts/kills, 10+ rounds and 2+ matches. Medium: 8+ casts and 4+ rounds. Below that is Thin sample. A 90% pattern from 3 casts is still thin.';
+  return <span className={`conf conf-${level.toLowerCase()}`} title={tip}>{level === 'Low' ? 'Thin sample' : `${level} confidence`}</span>;
 }
 
 export function InsightCard({ ins }: { ins: Insight }) {
@@ -154,7 +155,7 @@ export function EvChip({ children }: { children: ReactNode }) {
   return <span className="ev-chip">{children}</span>;
 }
 
-export function Briefing({ ins, tag, context }: { ins: Insight; tag: string; context: string }) {
+export function Briefing({ ins, tag, context, onDrill }: { ins: Insight; tag: string; context: string; onDrill?: () => void }) {
   const [copied, setCopied] = useState(false);
   const copy = () => {
     const text = `${tag} — ${context}\n${ins.title}\n${ins.body}\nEvidence: ${ins.evidence.join(' · ')} · ${ins.confidence} confidence${ins.tip ? `\nCoach's counter: ${ins.tip}` : ''}\n— SkyScout`;
@@ -168,7 +169,10 @@ export function Briefing({ ins, tag, context }: { ins: Insight; tag: string; con
         <div className="briefing-kicker">
           <span className="briefing-tag">{tag}</span>
           <span className="briefing-context">{context}</span>
-          <button type="button" className="copybtn" onClick={copy} title="Copy this briefing as text for a coach's notes">{copied ? 'Copied ✓' : 'Copy briefing'}</button>
+          <span className="briefing-actions">
+            {onDrill && <button type="button" className="drillbtn" onClick={onDrill} title="Jump to the evidence on the map">View on map ↓</button>}
+            <button type="button" className="copybtn" onClick={copy} title="Copy this briefing as text for a coach's notes">{copied ? 'Copied ✓' : 'Copy briefing'}</button>
+          </span>
         </div>
         <h3 className="briefing-title">{ins.title}</h3>
         <p className="briefing-body">{ins.body}</p>

@@ -191,6 +191,7 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
             ins={res.insights[0]}
             tag="Operator briefing"
             context={`${teamName} · ${mapMeta?.name} · ${weaponLabel} · ${side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides'} · ${TIME_LABEL[time]}`}
+            onDrill={() => document.querySelector('.map-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
           />
         )}
 

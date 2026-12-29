@@ -281,7 +281,7 @@ export default function MapCanvas({
       })}
       <div className="map-caption">
         <span>{mapName}</span>
-        {hotspots?.length ? <span className="map-caption-hint">Click a numbered pin to focus a hotspot</span> : null}
+        {hotspots?.length ? <span className="map-caption-hint">Hover a pin to preview · click to lock · Tab + Enter works too</span> : null}
       </div>
     </div>
   );

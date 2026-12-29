@@ -58,13 +58,17 @@ export default function MethodologyView({ data }: { data: Dataset }) {
             Filtered casts are binned onto a 44 px grid (≈ 5–6 m per cell) and connected with 8-neighbour flood fill; each
             cluster is a hotspot ranked by share of casts. Every insight shows its sample: casts, distinct rounds, games and
             matches. <strong>High</strong> confidence = ≥ 20 casts, ≥ 10 rounds, ≥ 2 matches; <strong>Medium</strong> = ≥ 8 casts
-            and ≥ 4 rounds; anything smaller is flagged as a <strong>thin sample</strong>.
+            and ≥ 4 rounds; anything smaller is flagged as a <strong>thin sample</strong>. Confidence is <strong>sample-based,
+            not share-based</strong> — it measures how much evidence and spread (rounds, games, matches) sits behind a pattern,
+            so a 90% share from three casts is still thin. Insights are computed observations; the headline, wording and counter
+            are generated from those numbers, never the other way round.
           </p>
         </Card>
         <Card title="5 · Operator profiler">
           <p>
             Kills are <code>player-killed-player</code> events whose weapon delta is <code>operator</code> or <code>odin</code>;
-            sightlines connect killer and victim positions. <strong>Possession</strong> counts round-start inventories containing
+            sightlines are straight lines from the killer’s to the victim’s recorded position at the kill event — where the duel
+            happened, not a pre-aim angle. <strong>Possession</strong> counts round-start inventories containing
             an Operator/Odin. <strong>Set-up depth</strong> is the distance in metres from the killing team’s spawn centroid
             (mean of the five player positions at the end of freeze time): forward ≥ {DEPTH_FORWARD} m, mid {DEPTH_ANCHOR}–{DEPTH_FORWARD} m,
             anchor &lt; {DEPTH_ANCHOR} m.
