@@ -23,6 +23,7 @@ __pycache__/
 web/node_modules/
 web/dist/
 node_modules/
+*.tsbuildinfo
 
 # OS / editor scratch (the committed .idea folder is intentional JetBrains evidence)
 .DS_Store
