@@ -1,0 +1,34 @@
+# --- Sky's The Limit 2026 GRID data: licensed for hackathon use only. NEVER commit it. ---
+stl-hackathon-2026-grid-starter/
+data/
+derived/
+*.zst
+*.jsonl
+*.jsonl.zst
+*.part
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# web
+web/node_modules/
+web/dist/
+node_modules/
+
+# OS / editor scratch (the committed .idea folder is intentional JetBrains evidence)
+.DS_Store
+Thumbs.db
+*.log
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+.idea/httpRequests/
