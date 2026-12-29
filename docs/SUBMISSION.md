@@ -157,7 +157,8 @@ An in-app tab that explains every computation, the confidence thresholds and the
 
 ## Links
 
-- **Live demo (hosted excerpt):** https://enendugodwin.github.io/skyscout/
+- **Live demo (hosted excerpt):** https://skyscout-three.vercel.app/ · mirror https://enendugodwin.github.io/skyscout/
+- **Demo video (YouTube, 2:43):** https://youtu.be/1QBdxZOIjD4
 - **Source code (MIT):** https://github.com/Enendugodwin/skyscout
 - **Methodology:** `docs/METHODOLOGY.md` + in-app Methodology tab
 - **JetBrains tooling:** `docs/JETBRAINS.md`

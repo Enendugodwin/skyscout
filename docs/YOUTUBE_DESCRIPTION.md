@@ -25,7 +25,6 @@ Data: GRID Sky's The Limit 2026 starter (hackathon licence; not redistributed). 
 ## Tags
 Cloud9, JetBrains, Sky's The Limit 2026, VALORANT, esports scouting, GRID, SkyScout, data visualization, PyCharm
 
-## After upload
-Give me (or paste) the public YouTube URL so it can be added to:
-- Devpost project → "Video demo link" (required → unlocks Submit)
-- Devpost hackathon Project details → "Demo video URL" (required)
+## Uploaded
+- Public URL: https://youtu.be/1QBdxZOIjD4 (published Dec 29, 2026, 2:43)
+- Added to the Devpost project "Video demo link" + hackathon Project details; submission submitted.

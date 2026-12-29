@@ -22,7 +22,9 @@ SkyScout turns the official GRID match feeds into answers a Cloud9 coach can act
 
 ▶ **Try it now:** [skyscout-three.vercel.app](https://skyscout-three.vercel.app/) · mirror: [enendugodwin.github.io/skyscout](https://enendugodwin.github.io/skyscout/) *(hosted demo uses a 10-series Cloud9 excerpt — see below)*
 
-🎬 **Demo video:** `demo_video/SkyScout_demo.mp4` (2:43, 1080p, narrated) — storyboard in [`docs/VIDEO_PLAN_CHATGPT.md`](docs/VIDEO_PLAN_CHATGPT.md)
+🎬 **Demo video (YouTube, 2:43):** <https://youtu.be/1QBdxZOIjD4> · local file: `demo_video/SkyScout_demo.mp4` — storyboard in [`docs/VIDEO_PLAN_CHATGPT.md`](docs/VIDEO_PLAN_CHATGPT.md)
+
+🏆 **Devpost submission:** <https://devpost.com/software/skyscout-tactical-scouting-for-cloud9-valorant> — Cloud9 × JetBrains *Sky’s The Limit 2026*, Category 1 (submitted)
 
 | Utility Placement | Operator Profiler |
 | --- | --- |
