@@ -1,6 +1,6 @@
 # YouTube upload kit — SkyScout demo video
 
-**File:** `docs/demo/SkyScout_demo.mp4` (or wherever `demo_video/SkyScout_demo.mp4` ends up)
+**File:** `demo_video/SkyScout_demo.mp4` (2:43, 1920×1080, 30 fps, H.264 + AAC; audio normalised to −16 LUFS)
 **Visibility:** Public — required by the hackathon (not unlisted / private). Length must stay under 3:00.
 
 ## Title
@@ -14,7 +14,7 @@ SkyScout turns GRID VALORANT match telemetry into coach-ready scouting intel:
 
 Built for the Cloud9 × JetBrains "Sky's The Limit 2026" hackathon — Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler.
 
-Live demo (10-match excerpt): https://enendugodwin.github.io/skyscout/
+Live demo (10-match excerpt): https://skyscout-three.vercel.app/ · mirror: https://enendugodwin.github.io/skyscout/
 Source code (MIT): https://github.com/Enendugodwin/skyscout
 Full local build: clone cloud9esports/stl-hackathon-2026-grid-starter next to the repo and follow the README (130 VCT Americas 2025 + Masters Toronto series, 322 games, 6,794 rounds, 240,554 casts).
 

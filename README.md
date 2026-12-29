@@ -4,7 +4,8 @@
 
 **Cloud9 × JetBrains · Sky's The Limit 2026 — Category 1 (VAL/GC): VALORANT Tactical Scouting, Utility Placement & Operator Profiler**
 
-[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-38bdf8)](https://enendugodwin.github.io/skyscout/)
+[![Live demo — Vercel](https://img.shields.io/badge/live%20demo-Vercel-38bdf8)](https://skyscout-three.vercel.app/)
+[![Live demo — GitHub Pages](https://img.shields.io/badge/live%20demo-GitHub%20Pages-6f747c)](https://enendugodwin.github.io/skyscout/)
 [![Category](https://img.shields.io/badge/category-VAL%2FGC%20Tactical%20Scouting-a78bfa)](https://cloud9.devpost.com/)
 [![Licence](https://img.shields.io/badge/licence-MIT-34d399)](LICENSE)
 
@@ -19,7 +20,9 @@ SkyScout turns the official GRID match feeds into answers a Cloud9 coach can act
   tempo, round-start possession rate, the main holder, and how deep from their spawn they take the fight.
 - **What should we do about it?** — every auto-generated scout note carries a one-line **Counter** call.
 
-▶ **Try it now:** <https://enendugodwin.github.io/skyscout/> *(hosted demo uses a 10-series Cloud9 excerpt — see below)*
+▶ **Try it now:** [skyscout-three.vercel.app](https://skyscout-three.vercel.app/) · mirror: [enendugodwin.github.io/skyscout](https://enendugodwin.github.io/skyscout/) *(hosted demo uses a 10-series Cloud9 excerpt — see below)*
+
+🎬 **Demo video:** `demo_video/SkyScout_demo.mp4` (2:43, 1080p, narrated) — storyboard in [`docs/VIDEO_PLAN_CHATGPT.md`](docs/VIDEO_PLAN_CHATGPT.md)
 
 | Utility Placement | Operator Profiler |
 | --- | --- |
