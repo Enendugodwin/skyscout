@@ -1,6 +1,6 @@
-# YouTube upload kit — SkyScout demo video
+﻿# YouTube upload kit — SkyScout demo video
 
-**File:** `demo_video/SkyScout_demo.mp4` (2:43, 1920×1080, 30 fps, H.264 + AAC; audio normalised to −16 LUFS)
+**File:** `demo_video/SkyScout_demo.mp4` (2:28, 1920×1080, 30 fps, H.264 + AAC; audio normalised to −16 LUFS)
 **Visibility:** Public — required by the hackathon (not unlisted / private). Length must stay under 3:00.
 
 ## Title
@@ -26,5 +26,5 @@ Data: GRID Sky's The Limit 2026 starter (hackathon licence; not redistributed). 
 Cloud9, JetBrains, Sky's The Limit 2026, VALORANT, esports scouting, GRID, SkyScout, data visualization, PyCharm
 
 ## Uploaded
-- Public URL: https://youtu.be/1QBdxZOIjD4 (published Dec 29, 2026, 2:43)
+- Public URL: https://youtu.be/6cRUvilwLqg (published Dec 29, 2026, 2:28)
 - Added to the Devpost project "Video demo link" + hackathon Project details; submission submitted.
