@@ -8,7 +8,7 @@ import {
   abilityName, agentName, roleOf, Role, ROLE_LABEL, ROLE_HINT, ABILITY_COLORS, agentColor,
 } from '../abilities';
 import MapCanvas from './MapCanvas';
-import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip } from './ui';
+import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing } from './ui';
 import { pctLabel, fmt } from '../lib';
 
 interface Props { data: Dataset; l: Lookups; defaultTeamId: string }
@@ -159,6 +159,14 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
           </div>
         </div>
 
+        {res.insights[0] && (
+          <Briefing
+            ins={res.insights[0]}
+            tag={side === 'd' ? 'Defensive gameplan' : side === 'a' ? 'Attacking gameplan' : 'Scouting briefing'}
+            context={`${teamName} · ${mapMeta?.name} · ${side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides'} · ${role === 'all' ? 'All utility' : ROLE_LABEL[role]} · ${TIME_LABEL[time]}`}
+          />
+        )}
+
         <div className="main-grid">
           <Card className="map-card" title="Placement heatmap" right={
             <div className="viewtoggle" role="group" aria-label="Map overlay">
@@ -232,9 +240,11 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
             <Card title={<><span className="spark">✦</span> Scout notes</>} right={<span className="auto-badge">auto-generated from evidence</span>} className="notes-card">
               {res.insights.length === 0 ? (
                 <Empty>Pick a slice with casts to generate scouting notes.</Empty>
+              ) : res.insights.length === 1 ? (
+                <Empty>That’s the headline call for this slice — widen a filter (all round times, both sides, or all utility) to surface supporting notes.</Empty>
               ) : (
                 <div className="insight-list">
-                  {res.insights.map((ins) => <InsightCard key={ins.id} ins={ins} />)}
+                  {res.insights.slice(1).map((ins) => <InsightCard key={ins.id} ins={ins} />)}
                 </div>
               )}
             </Card>

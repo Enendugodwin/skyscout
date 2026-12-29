@@ -6,7 +6,7 @@ import {
 } from '../lib';
 import { agentName, agentColor } from '../abilities';
 import MapCanvas from './MapCanvas';
-import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip } from './ui';
+import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty, EvChip, Briefing } from './ui';
 
 interface Props { data: Dataset; l: Lookups; defaultTeamId: string }
 
@@ -169,6 +169,14 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
           </div>
         </div>
 
+        {res.insights[0] && (
+          <Briefing
+            ins={res.insights[0]}
+            tag="Operator briefing"
+            context={`${teamName} · ${mapMeta?.name} · ${weaponLabel} · ${side === 'd' ? 'Defence' : side === 'a' ? 'Attack' : 'Both sides'} · ${TIME_LABEL[time]}`}
+          />
+        )}
+
         <div className="main-grid">
           <Card className="map-card" title="Operator kill map" right={<span className="muted-small">killer → victim sightline</span>}>
             {res.kills.length === 0 ? (
@@ -209,9 +217,11 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
             <Card title={<><span className="spark">✦</span> Operator profile notes</>} right={<span className="auto-badge">auto-generated from evidence</span>} className="notes-card">
               {res.insights.length === 0 ? (
                 <Empty>Pick a slice with Operator kills to generate notes.</Empty>
+              ) : res.insights.length === 1 ? (
+                <Empty>That’s the headline call for this slice — widen a filter (all round times, both sides, or both weapons) to surface supporting notes.</Empty>
               ) : (
                 <div className="insight-list">
-                  {res.insights.map((ins) => <InsightCard key={ins.id} ins={ins} />)}
+                  {res.insights.slice(1).map((ins) => <InsightCard key={ins.id} ins={ins} />)}
                 </div>
               )}
             </Card>

@@ -113,6 +113,31 @@ export function EvChip({ children }: { children: ReactNode }) {
   return <span className="ev-chip">{children}</span>;
 }
 
+export function Briefing({ ins, tag, context }: { ins: Insight; tag: string; context: string }) {
+  return (
+    <section className={`briefing tone-${ins.tone}`} aria-label="Tactical briefing">
+      <div className="briefing-main">
+        <div className="briefing-kicker">
+          <span className="briefing-tag">{tag}</span>
+          <span className="briefing-context">{context}</span>
+        </div>
+        <h3 className="briefing-title">{ins.title}</h3>
+        <p className="briefing-body">{ins.body}</p>
+        <div className="ev-chips">
+          {ins.evidence.map((e, i) => <span key={i} className="ev-chip">{e}</span>)}
+          <ConfidenceBadge level={ins.confidence} />
+        </div>
+      </div>
+      {ins.tip && (
+        <div className="briefing-counter">
+          <span className="tip-label">Coach’s counter</span>
+          <p>{ins.tip}</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function BarRow({ label, value, share, color = '#4cc9ff', right }: { label: ReactNode; value?: number; share: number; color?: string; right?: string }) {
   return (
     <div className="barrow">

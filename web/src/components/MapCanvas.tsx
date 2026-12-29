@@ -128,6 +128,38 @@ export default function MapCanvas({
 
   const off = useMemo(() => (showHeat && heatPoints?.length ? heatCanvas(heatPoints) : null), [heatPoints, showHeat]);
 
+  // Keep hotspot labels apart: simple iterative repulsion in canvas pixels so
+  // adjacent clusters never stack their pins on top of each other.
+  const pinPositions = useMemo(() => {
+    if (!hotspots?.length) return [] as { id: number; x: number; y: number }[];
+    const MIN_DIST = 84;
+    const pts = hotspots.map((h) => ({ id: h.id, x: h.x, y: h.y }));
+    for (let iter = 0; iter < 60; iter++) {
+      let moved = false;
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          let dx = pts[j].x - pts[i].x;
+          let dy = pts[j].y - pts[i].y;
+          let d = Math.hypot(dx, dy);
+          if (d < MIN_DIST) {
+            if (d < 0.01) { dx = 0; dy = 1; d = 1; }
+            const push = (MIN_DIST - d) / 2 + 0.5;
+            const ux = dx / d; const uy = dy / d;
+            pts[j].x += ux * push; pts[j].y += uy * push;
+            pts[i].x -= ux * push; pts[i].y -= uy * push;
+            moved = true;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    return pts.map((p) => ({
+      ...p,
+      x: Math.min(SIZE - 40, Math.max(40, p.x)),
+      y: Math.min(SIZE - 40, Math.max(40, p.y)),
+    }));
+  }, [hotspots]);
+
   useEffect(() => {
     const cv = canvasRef.current;
     if (!cv) return;
@@ -221,14 +253,15 @@ export default function MapCanvas({
   return (
     <div className="map-shell">
       <canvas ref={canvasRef} width={SIZE} height={SIZE} className="map-canvas" aria-label={`${mapName} scouting map`} />
-      {hotspots?.map((h) => {
+      {hotspots?.map((h, i) => {
         const active = activeHotspot === h.id;
+        const pos = pinPositions[i] || h;
         return (
           <button
             key={h.id}
             type="button"
             className={`hotpin${active ? ' active' : ''}`}
-            style={{ left: `${(h.x / SIZE) * 100}%`, top: `${(h.y / SIZE) * 100}%` }}
+            style={{ left: `${(pos.x / SIZE) * 100}%`, top: `${(pos.y / SIZE) * 100}%` }}
             onClick={() => onHotspotClick?.(active ? null : h.id)}
             title={`#${h.id} ${h.callout} — ${Math.round(h.share * 100)}% (${h.count} casts)`}
           >
