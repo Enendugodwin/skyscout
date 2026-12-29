@@ -18,14 +18,14 @@ function Logo() {
     <svg className="logo" viewBox="0 0 40 40" aria-hidden="true">
       <defs>
         <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#38bdf8" />
-          <stop offset="1" stopColor="#3b82f6" />
+          <stop offset="0" stopColor="#ff4655" />
+          <stop offset="1" stopColor="#ff8a4c" />
         </linearGradient>
       </defs>
-      <path d="M20 2.5 35.2 11v18L20 37.5 4.8 29V11L20 2.5Z" fill="none" stroke="url(#lg)" strokeWidth="2.4" />
-      <circle cx="20" cy="20" r="8.2" fill="none" stroke="url(#lg)" strokeWidth="2.2" />
-      <circle cx="20" cy="20" r="2.6" fill="#38bdf8" />
-      <path d="M20 6.5v6M20 27.5v6M6.5 20h6M27.5 20h6" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+      <path d="M20 2.5 35.2 11v18L20 37.5 4.8 29V11L20 2.5Z" fill="none" stroke="url(#lg)" strokeWidth="2.6" />
+      <circle cx="20" cy="20" r="8.2" fill="none" stroke="#3ee6b0" strokeWidth="2.2" />
+      <circle cx="20" cy="20" r="2.6" fill="#4cc9ff" />
+      <path d="M20 6.5v6M20 27.5v6M6.5 20h6M27.5 20h6" stroke="#ff4655" strokeWidth="2.2" strokeLinecap="square" />
     </svg>
   );
 }
@@ -77,9 +77,10 @@ export default function App() {
       </header>
 
       <div className="briefbar">
+        <span className="brief-display">Scout smarter. <em>Draft sharper.</em></span>
         <span className="brief-tag">Cloud9 × JetBrains · Sky’s The Limit 2026</span>
         <span className="brief-tag alt">Category 1 · VAL/GC Tactical Scouting</span>
-        <span className="brief-text">Turn GRID telemetry into coach-ready <strong>utility heatmaps</strong> and <strong>Operator profiles</strong>.</span>
+        <span className="brief-text">GRID telemetry → <strong>utility heatmaps</strong> &amp; <strong>Operator profiles</strong>.</span>
       </div>
 
       <main className="main">

@@ -11,12 +11,12 @@ import { Card, Field, SelectField, Segmented, Chips, InsightCard, BarRow, Empty,
 interface Props { data: Dataset; l: Lookups; defaultTeamId: string }
 
 const BUCKET_COLOR: Record<string, string> = {
-  setup: '#94a3b8',
-  '0-20': '#fb7185',
-  '20-40': '#fbbf24',
-  '40-60': '#38bdf8',
-  '60+': '#a78bfa',
-  all: '#94a3b8',
+  setup: '#9aa0a6',
+  '0-20': '#ff4655',
+  '20-40': '#ffb84d',
+  '40-60': '#3ee6b0',
+  '60+': '#4cc9ff',
+  all: '#9aa0a6',
 };
 
 function rgba(hex: string, a: number): string {
@@ -252,18 +252,18 @@ export default function OperatorView({ data, l, defaultTeamId }: Props) {
           <Card title="Set-up depth" right={<span className="muted-small">from own spawn centroid</span>}>
             {res.depth.n === 0 ? <Empty>Not enough located kills.</Empty> : (
               <div className="barlist">
-                <BarRow label={`Forward (≥ ${DEPTH_FORWARD} m)`} value={res.depth.forward} right={`${res.depth.forward} · ${pctLabel(res.depth.forward, res.depth.n)}`} share={res.depth.forward / res.depth.n} color="#fb7185" />
-                <BarRow label={`Mid (${DEPTH_ANCHOR}–${DEPTH_FORWARD} m)`} value={res.depth.mid} right={`${res.depth.mid} · ${pctLabel(res.depth.mid, res.depth.n)}`} share={res.depth.mid / res.depth.n} color="#fbbf24" />
-                <BarRow label={`Anchor (< ${DEPTH_ANCHOR} m)`} value={res.depth.anchor} right={`${res.depth.anchor} · ${pctLabel(res.depth.anchor, res.depth.n)}`} share={res.depth.anchor / res.depth.n} color="#38bdf8" />
+                <BarRow label={`Forward (≥ ${DEPTH_FORWARD} m)`} value={res.depth.forward} right={`${res.depth.forward} · ${pctLabel(res.depth.forward, res.depth.n)}`} share={res.depth.forward / res.depth.n} color="#ff4655" />
+                <BarRow label={`Mid (${DEPTH_ANCHOR}–${DEPTH_FORWARD} m)`} value={res.depth.mid} right={`${res.depth.mid} · ${pctLabel(res.depth.mid, res.depth.n)}`} share={res.depth.mid / res.depth.n} color="#ffb84d" />
+                <BarRow label={`Anchor (< ${DEPTH_ANCHOR} m)`} value={res.depth.anchor} right={`${res.depth.anchor} · ${pctLabel(res.depth.anchor, res.depth.n)}`} share={res.depth.anchor / res.depth.n} color="#3ee6b0" />
                 <div className="depth-avg">Average depth <strong>{Math.round(res.depth.avg)} m</strong> · {depthLabel(res.depth.avg)}</div>
               </div>
             )}
           </Card>
           <Card title="Side split & possession" right={<span className="muted-small">all round times</span>}>
             <div className="barlist">
-              <BarRow label="OP kills on defence" value={res.killSideSplit.d} right={`${res.killSideSplit.d} · ${pctLabel(res.killSideSplit.d, res.killSideSplit.d + res.killSideSplit.a)}`} share={res.killSideSplit.d / Math.max(1, res.killSideSplit.d + res.killSideSplit.a)} color="#38bdf8" />
-              <BarRow label="OP kills on attack" value={res.killSideSplit.a} right={`${res.killSideSplit.a} · ${pctLabel(res.killSideSplit.a, res.killSideSplit.d + res.killSideSplit.a)}`} share={res.killSideSplit.a / Math.max(1, res.killSideSplit.d + res.killSideSplit.a)} color="#a78bfa" />
-              <BarRow label="Rounds holding an OP/Odin" value={res.roundsWithHold} right={`${res.roundsWithHold} · ${pctLabel(res.roundsWithHold, res.roundsTotal)}`} share={possessionPct} color="#34d399" />
+              <BarRow label="OP kills on defence" value={res.killSideSplit.d} right={`${res.killSideSplit.d} · ${pctLabel(res.killSideSplit.d, res.killSideSplit.d + res.killSideSplit.a)}`} share={res.killSideSplit.d / Math.max(1, res.killSideSplit.d + res.killSideSplit.a)} color="#4cc9ff" />
+              <BarRow label="OP kills on attack" value={res.killSideSplit.a} right={`${res.killSideSplit.a} · ${pctLabel(res.killSideSplit.a, res.killSideSplit.d + res.killSideSplit.a)}`} share={res.killSideSplit.a / Math.max(1, res.killSideSplit.d + res.killSideSplit.a)} color="#a99bff" />
+              <BarRow label="Rounds holding an OP/Odin" value={res.roundsWithHold} right={`${res.roundsWithHold} · ${pctLabel(res.roundsWithHold, res.roundsTotal)}`} share={possessionPct} color="#3ee6b0" />
             </div>
           </Card>
         </div>

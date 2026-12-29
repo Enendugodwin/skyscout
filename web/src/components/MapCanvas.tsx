@@ -67,11 +67,11 @@ function buildHeat(points: { x: number; y: number }[]): Float32Array {
 }
 
 const RAMP: [number, [number, number, number]][] = [
-  [0.0, [56, 189, 248]],
-  [0.22, [59, 130, 246]],
-  [0.5, [250, 204, 21]],
-  [0.76, [249, 115, 22]],
-  [1.0, [239, 68, 68]],
+  [0.0, [62, 230, 176]],
+  [0.26, [76, 201, 255]],
+  [0.5, [255, 209, 102]],
+  [0.76, [255, 138, 76]],
+  [1.0, [255, 70, 85]],
 ];
 
 function rampColor(t: number): [number, number, number, number] {
@@ -135,7 +135,7 @@ export default function MapCanvas({
     if (!ctx) return;
     ctx.clearRect(0, 0, SIZE, SIZE);
     // backdrop
-    ctx.fillStyle = '#0a1322';
+    ctx.fillStyle = '#0b0e12';
     ctx.fillRect(0, 0, SIZE, SIZE);
     if (img) {
       ctx.save();
@@ -147,10 +147,10 @@ export default function MapCanvas({
       ctx.strokeRect(24, 24, SIZE - 48, SIZE - 48);
     }
     // tint the map so overlays pop
-    ctx.fillStyle = dim ? 'rgba(5,10,20,0.72)' : 'rgba(5,10,20,0.52)';
+    ctx.fillStyle = dim ? 'rgba(8,10,13,0.74)' : 'rgba(8,10,13,0.56)';
     ctx.fillRect(0, 0, SIZE, SIZE);
     // subtle grid
-    ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+    ctx.strokeStyle = 'rgba(236,232,225,0.06)';
     ctx.lineWidth = 1;
     for (let i = 1; i < 8; i++) {
       const p = (SIZE / 8) * i;
@@ -206,7 +206,7 @@ export default function MapCanvas({
         ctx.fillStyle = m.color;
         ctx.beginPath(); ctx.arc(m.x, m.y, r + 9, 0, Math.PI * 2); ctx.fill();
         ctx.globalAlpha = 0.98;
-        ctx.fillStyle = 'rgba(7,13,25,0.92)';
+        ctx.fillStyle = 'rgba(10,12,15,0.94)';
         ctx.beginPath(); ctx.arc(m.x, m.y, r, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = m.color;
         ctx.lineWidth = 4;

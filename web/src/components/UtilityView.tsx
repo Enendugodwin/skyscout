@@ -283,7 +283,7 @@ export default function UtilityView({ data, l, defaultTeamId }: Props) {
           <Card title="Round timing" right={<span className="muted-small">{res.roundsWithCasts} rounds with casts</span>}>
             <div className="barlist">
               {res.timeBuckets.map((b) => (
-                <BarRow key={b.id} label={b.label} value={b.n} right={`${b.n} · ${pctLabel(b.n, res.casts.length)}`} share={b.share} color={b.id === 'setup' ? '#a78bfa' : '#38bdf8'} />
+                <BarRow key={b.id} label={b.label} value={b.n} right={`${b.n} · ${pctLabel(b.n, res.casts.length)}`} share={b.share} color={({ setup: '#3ee6b0', '0-20': '#ff4655', '20-40': '#ffb84d', '40-60': '#4cc9ff', '60+': '#a99bff' } as Record<string, string>)[b.id] || '#4cc9ff'} />
               ))}
             </div>
           </Card>

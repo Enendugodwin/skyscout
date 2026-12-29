@@ -113,7 +113,7 @@ export function EvChip({ children }: { children: ReactNode }) {
   return <span className="ev-chip">{children}</span>;
 }
 
-export function BarRow({ label, value, share, color = '#38bdf8', right }: { label: ReactNode; value?: number; share: number; color?: string; right?: string }) {
+export function BarRow({ label, value, share, color = '#4cc9ff', right }: { label: ReactNode; value?: number; share: number; color?: string; right?: string }) {
   return (
     <div className="barrow">
       <div className="barrow-top">

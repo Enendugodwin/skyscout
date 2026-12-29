@@ -89,24 +89,24 @@ export function abilityName(ability: string): string {
     .join(' ');
 }
 
-// Distinct hues for ability scatter / breakdowns.
+// Distinct hues for ability scatter / breakdowns (agent-select palette).
 export const ABILITY_COLORS = [
-  '#38bdf8', '#a78bfa', '#f472b6', '#facc15', '#34d399', '#fb923c', '#60a5fa', '#f87171', '#2dd4bf', '#c084fc',
-  '#fbbf24', '#4ade80',
+  '#4cc9ff', '#ff4655', '#3ee6b0', '#ffb84d', '#a99bff', '#ff8a4c', '#ff7a9a', '#ffd166', '#5eead4', '#ff9f6e',
+  '#93c5fd', '#ff6a5e',
 ];
 
 export const SIDE_LABEL: Record<string, string> = { d: 'Defence', a: 'Attack', both: 'Both sides' };
 
 export const ROLE_COLOR: Record<Role, string> = {
-  placeable: '#38bdf8',
-  recon: '#a78bfa',
-  smoke: '#94a3b8',
-  flash: '#facc15',
-  stall: '#fb923c',
-  other: '#64748b',
+  placeable: '#4cc9ff',
+  recon: '#a99bff',
+  smoke: '#9aa0a6',
+  flash: '#ffb84d',
+  stall: '#ff8a4c',
+  other: '#6f747c',
 };
 
-const AGENT_COLORS = ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#60a5fa', '#fb923c', '#2dd4bf'];
+const AGENT_COLORS = ['#4cc9ff', '#ff4655', '#3ee6b0', '#ffb84d', '#a99bff', '#ff8a4c', '#ff7a9a', '#5eead4'];
 
 export function agentColor(index: number): string {
   return AGENT_COLORS[Math.abs(index) % AGENT_COLORS.length];
